@@ -1,4 +1,6 @@
-# iddaa-model — Basit bir istatistik modeli bahis oranlarını geçebilir mi?
+# Kasa neden kazanır?
+
+### Basit bir istatistik modeli bahis oranlarını geçebilir mi?
 
 📄 Sunum: [docs/kasa-neden-kazanir.pdf](docs/kasa-neden-kazanir.pdf)
 
