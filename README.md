@@ -1,5 +1,7 @@
 # iddaa-model — Basit bir istatistik modeli bahis oranlarını geçebilir mi?
 
+📄 Sunum: [docs/kasa-neden-kazanir.pdf](docs/kasa-neden-kazanir.pdf)
+
 Türkiye Süper Lig'i üzerinde dürüst bir veri bilimi deneyi. **Para kazanmak amaçlanmadı**: hiçbir bahis sitesine bağlanılmadı, hesap açılmadı, para yatırılmadı. Bütün "bahisler" sanal ve geriye dönük. Soru tek: model mi daha isabetli, piyasa mı?
 
 **Kısa cevap: piyasa.** Üç aşamada denedim, hiçbirinde kapanış oranlarını geçemedim.
