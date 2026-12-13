@@ -1,0 +1,15 @@
+# ortamlar ve önbellekler
+.venv/
+.cache/
+__pycache__/
+.pytest_cache/
+
+# veri: yeniden yayınlanmaz (football-data.co.uk, transfermarkt-datasets)
+data/raw/
+data/processed/
+data/paper/
+
+# veri çekme reposunun yerel kopyası (ham CSV içerir)
+.fetch-repo/
+
+.DS_Store
