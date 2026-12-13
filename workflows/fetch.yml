@@ -1,0 +1,37 @@
+name: fetch
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download Süper Lig CSVs
+        run: |
+          mkdir -p data/raw
+          for s in 1920 2021 2122 2223 2324 2425 2526; do
+            curl -sSL --retry 3 -o "data/raw/T1_${s}.csv" "https://football-data.co.uk/mmz4281/${s}/T1.csv"
+          done
+          ls -l data/raw
+
+      - name: Check files are not empty
+        run: |
+          for f in data/raw/T1_*.csv; do
+            if [ ! -s "$f" ]; then echo "EMPTY: $f"; exit 1; fi
+          done
+          echo "All files non-empty"
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/raw
+          git diff --cached --quiet && echo "No changes" && exit 0
+          git commit -m "Fetch T1 CSVs from football-data.co.uk"
+          git push
